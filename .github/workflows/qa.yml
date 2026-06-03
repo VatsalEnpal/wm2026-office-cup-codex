@@ -1,0 +1,56 @@
+name: QA
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      remote_url:
+        description: Deployed Vercel URL for optional Vercel/Neon smoke
+        required: false
+        type: string
+
+jobs:
+  functional-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run qa:release
+      - run: npm run qa:espn
+      - run: npm run qa:browser
+      - run: npm run qa:handoff
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-artifacts
+          path: artifacts/qa
+
+  remote-vercel-neon:
+    if: github.event_name == 'workflow_dispatch' && inputs.remote_url != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run qa:remote
+        env:
+          QA_REMOTE_URL: ${{ inputs.remote_url }}
+          QA_REMOTE_ADMIN_PASSWORD: ${{ secrets.QA_REMOTE_ADMIN_PASSWORD }}
+          QA_REMOTE_CRON_SECRET: ${{ secrets.QA_REMOTE_CRON_SECRET }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: remote-qa-artifacts
+          path: artifacts/qa

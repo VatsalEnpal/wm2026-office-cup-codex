@@ -1,0 +1,30 @@
+{
+  "name": "match-picks-2026",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial soccer match prediction web app.",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.1.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check app.js && node --check 'api/[...path].js' && node --check scripts/deploy-handoff.js && node --check scripts/qa-browser.js && node --check scripts/qa-browser-deep.js && node --check scripts/qa-deploy-ready.js && node --check scripts/qa-espn-live.js && node --check scripts/qa-loop.js && node --check scripts/qa-release.js && node --check scripts/qa-remote.js",
+    "qa:deploy": "node scripts/qa-deploy-ready.js",
+    "qa:espn": "node scripts/qa-espn-live.js",
+    "qa:handoff": "node scripts/deploy-handoff.js",
+    "qa:prepush": "npm run qa:release && npm run qa:handoff",
+    "qa:remote": "node scripts/qa-remote.js",
+    "qa:release": "node scripts/qa-release.js",
+    "qa": "npm run check && npm test",
+    "qa:browser": "node scripts/qa-browser-deep.js",
+    "qa:browser:server": "node scripts/qa-browser.js",
+    "qa:loop": "node scripts/qa-loop.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

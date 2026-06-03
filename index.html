@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Match Picks 2026</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#predict">Skip to match predictions</a>
+
+    <div class="world" aria-hidden="true">
+      <div class="sky-line"></div>
+      <div class="map-path path-a"></div>
+      <div class="map-path path-b"></div>
+      <div class="coin coin-a"></div>
+      <div class="coin coin-b"></div>
+      <div class="sprite-ball"></div>
+    </div>
+
+    <header class="nav-shell">
+      <a class="brand" href="#account" aria-label="Match Picks home">
+        <span class="brand-mark"></span>
+        <span>Match Picks</span>
+      </a>
+      <nav aria-label="App screens">
+        <a href="#account">Account</a>
+        <a href="#predict">Predict</a>
+        <a href="#scoreboard">Scoreboard</a>
+        <button id="motionToggle" type="button" aria-pressed="false">Motion</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="screen account-screen is-active" id="account" aria-labelledby="account-title">
+        <div class="hero-copy">
+          <p class="tag">Unofficial office game | no betting</p>
+          <h1 id="account-title">Match Picks 2026</h1>
+          <p class="intro">
+            Predict each match before it locks. Your points count for you and
+            your department.
+          </p>
+          <ol class="how-list" aria-label="How it works">
+            <li><span>1</span><strong>Create account</strong></li>
+            <li><span>2</span><strong>Save your code</strong></li>
+            <li><span>3</span><strong>Pick matches</strong></li>
+            <li><span>4</span><strong>Watch scores</strong></li>
+          </ol>
+          <p class="api-status" id="apiStatus">Loading match board...</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#signupForm">Create account</a>
+            <a class="button button-ghost" href="#loginForm">I have a code</a>
+          </div>
+        </div>
+
+        <aside class="account-panel" aria-label="Account access">
+          <section class="signed-in-card" id="signedInCard" hidden>
+            <span class="tag">Signed in</span>
+            <div class="profile-line">
+              <span id="avatarBadge">MP</span>
+              <div>
+                <strong id="signedInName">Name</strong>
+                <p id="signedInDepartment">Department</p>
+              </div>
+            </div>
+            <div class="hero-actions compact-actions">
+              <a class="button button-primary" href="#predict">Go to matches</a>
+              <button class="button button-ghost" type="button" id="logoutButton">Log out</button>
+            </div>
+          </section>
+
+          <div class="auth-grid" id="authGrid">
+            <form class="auth-card" id="signupForm" novalidate>
+              <h2>New here?</h2>
+              <p class="screen-help">Enter your name and department. We will give you a code for next time.</p>
+              <div class="error-box" id="signupError" tabindex="-1" hidden></div>
+              <label>
+                Display name
+                <input id="displayName" name="displayName" maxlength="40" autocomplete="name" placeholder="Your name">
+              </label>
+              <label>
+                Department
+                <input id="departmentInput" name="departmentName" maxlength="40" list="departmentOptions" placeholder="Your department">
+              </label>
+              <datalist id="departmentOptions"></datalist>
+              <label class="check">
+                <input id="noticeCheck" type="checkbox">
+                <span>Unofficial office game. No betting. No required contribution. Scores show name and department.</span>
+              </label>
+              <button class="button button-primary" type="submit">Get my code</button>
+            </form>
+
+            <form class="auth-card" id="loginForm" novalidate>
+              <h2>Have a code?</h2>
+              <p class="screen-help">Paste it to continue.</p>
+              <div class="error-box" id="loginError" tabindex="-1" hidden></div>
+              <label>
+                Code
+                <input id="accountCode" name="accountCode" autocomplete="one-time-code" placeholder="MP-XXXX-XXXX-XXXX-XXXX">
+              </label>
+              <button class="button button-primary" type="submit">Continue</button>
+              <p class="fine-print">Code missing? Message the person running the game.</p>
+            </form>
+          </div>
+
+          <section class="save-card" id="codeCard" hidden aria-live="polite">
+            <span class="tag">Account created</span>
+            <h2>Keep this code</h2>
+            <p>Use it to sign in later. We cannot show it again.</p>
+            <div class="copy-row">
+              <label>
+                Your code
+                <input id="newAccountCode" readonly value="">
+              </label>
+              <button class="button button-primary" type="button" id="copyCode">Copy</button>
+              <span id="copyStatus" role="status"></span>
+            </div>
+            <label class="check code-saved-check">
+              <input id="codeSavedCheck" type="checkbox">
+              <span>I saved this code somewhere safe.</span>
+            </label>
+            <div class="hero-actions compact-actions">
+              <a class="button button-primary" id="codeContinue" href="#predict" aria-disabled="true">I saved it, go to matches</a>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="screen predict-screen" id="predict" aria-labelledby="predict-title">
+        <div class="section-head">
+          <p class="tag">Locks before kickoff</p>
+          <h2 id="predict-title">Predict matches</h2>
+          <p class="screen-help" id="predictHelp">Pick the result for each open match.</p>
+        </div>
+
+        <section class="locked-card" id="loginPrompt">
+          <h3>Sign in to save picks</h3>
+          <p>Create an account or paste your code. The scoreboard is visible to everyone with the link.</p>
+          <a class="button button-primary" href="#account">Go to account</a>
+        </section>
+
+        <div class="match-grid" id="matchList"></div>
+      </section>
+
+      <section class="screen scoreboard-screen" id="scoreboard" aria-labelledby="scoreboard-title">
+        <div class="section-head">
+          <p class="tag">Individual + department winners</p>
+          <h2 id="scoreboard-title">Scoreboard</h2>
+          <p class="screen-help">Correct result = 3 points. Department score = average points per account; ties use total points.</p>
+        </div>
+
+        <div class="score-strip" aria-label="Board summary">
+          <article>
+            <span>Accounts</span>
+            <strong id="accountCount">0</strong>
+          </article>
+          <article>
+            <span>Predictions</span>
+            <strong id="predictionCount">0</strong>
+          </article>
+          <article>
+            <span>Completed matches</span>
+            <strong id="completedCount">0</strong>
+          </article>
+        </div>
+
+        <div class="board-grid focused-board">
+          <section class="tile board-table-wrap">
+            <h3>Individual scoreboard</h3>
+            <div class="board-table" id="individualRows"></div>
+          </section>
+          <section class="tile board-table-wrap">
+            <h3>Department scoreboard</h3>
+            <div class="board-table" id="departmentRows"></div>
+          </section>
+          <section class="tile board-table-wrap board-table-compact">
+            <h3>Next locks</h3>
+            <ol id="fixtureList"></ol>
+          </section>
+          <section class="tile">
+            <h3>Pick totals</h3>
+            <div id="pickSummaryRows"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="screen admin-screen" id="admin" aria-labelledby="admin-title">
+        <div class="section-head">
+          <p class="tag">Organizer only</p>
+          <h2 id="admin-title">Organizer</h2>
+          <p class="screen-help">Organizer tools require the organizer key. Fixtures and results sync from the data API when available.</p>
+        </div>
+        <div class="admin-grid">
+          <article class="admin-access-card">
+            <h3>Access</h3>
+            <label>
+              Organizer key
+              <input id="adminKey" type="password" placeholder="Set ADMIN_PASSWORD or check terminal">
+            </label>
+            <label>
+              Lock window
+              <select id="lockWindow">
+                <option value="60">1 hour</option>
+                <option value="30">30 minutes</option>
+                <option value="120">2 hours</option>
+              </select>
+            </label>
+            <button class="button button-primary" type="button" id="saveSettings">Save settings</button>
+            <button class="button button-ghost" type="button" id="syncFixtures">Sync fixtures</button>
+            <button class="button button-ghost" type="button" id="exportCsv">Export CSV</button>
+            <p id="adminStatus" role="status"></p>
+          </article>
+          <article class="admin-matches-card">
+            <div class="admin-card-head">
+              <div>
+                <h3>Matches</h3>
+                <p>Enter a result after full time. Group matches can finish as a draw.</p>
+              </div>
+              <details class="admin-add-match">
+                <summary>Add match</summary>
+                <form class="add-fixture-form" id="addFixtureForm">
+                  <label>
+                    Home
+                    <input name="homeTeam" maxlength="60" placeholder="Mexico">
+                  </label>
+                  <label>
+                    Away
+                    <input name="awayTeam" maxlength="60" placeholder="South Africa">
+                  </label>
+                  <label>
+                    Stage
+                    <select name="stage">
+                      <option value="group_a">Group A</option>
+                      <option value="group_b">Group B</option>
+                      <option value="group_c">Group C</option>
+                      <option value="group_d">Group D</option>
+                      <option value="group_e">Group E</option>
+                      <option value="group_f">Group F</option>
+                      <option value="group_g">Group G</option>
+                      <option value="group_h">Group H</option>
+                      <option value="group_i">Group I</option>
+                      <option value="group_j">Group J</option>
+                      <option value="group_k">Group K</option>
+                      <option value="group_l">Group L</option>
+                      <option value="round_of_32">Round of 32</option>
+                      <option value="round_of_16">Round of 16</option>
+                      <option value="quarterfinal">Quarterfinal</option>
+                      <option value="semifinal">Semifinal</option>
+                      <option value="final">Final</option>
+                    </select>
+                  </label>
+                  <label>
+                    Kickoff
+                    <input name="startsAt" type="datetime-local">
+                  </label>
+                  <button class="button button-primary" type="submit">Add match</button>
+                </form>
+              </details>
+            </div>
+            <div class="admin-list" id="adminFixtures"></div>
+          </article>
+          <article class="admin-accounts-card">
+            <h3>Account access codes</h3>
+            <p class="fine-print">Resetting a private code grants account access. Share it only with that person.</p>
+            <div class="admin-list" id="adminParticipants"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Unofficial match prediction app. Anyone with the app link can see the scoreboard.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
